@@ -26,7 +26,10 @@ if (isset($_GET['vendor'])) {
     // with an empty list rather than a fatal error the caller's JS can't parse.
     $products = is_array($output['product'] ?? null) ? $output['product'] : [];
 
-    echo json_encode($products);
+    // JSON with its own content type, and no raw < > & ' " in it: the product names come from an
+    // external directory (found by the suite CI, Semgrep).
+    header('Content-Type: application/json; charset=UTF-8');
+    echo json_encode($products, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
 
 } elseif (isset($_POST['softwares_id']) and isset($_POST['vendor']) and isset($_POST['product']) and isset($_POST['action'])) {
 
